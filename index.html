@@ -1,0 +1,1271 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green-50:#f0fdf0;--green-100:#dcfce7;--green-200:#bbf7d0;--green-400:#4ade80;--green-500:#22c55e;--green-600:#16a34a;--green-700:#15803d;--green-800:#166534;--green-900:#14532d;
+  --earth-50:#fdf8f0;--earth-100:#fef3c7;--earth-200:#fde68a;--earth-400:#fbbf24;--earth-500:#f59e0b;--earth-600:#d97706;--earth-700:#b45309;--earth-800:#92400e;
+  --sky-50:#f0f9ff;--sky-200:#bae6fd;--sky-500:#0ea5e9;--sky-600:#0284c7;--sky-700:#0369a1;
+  --red-100:#fee2e2;--red-500:#ef4444;--red-600:#dc2626;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;
+  --white:#ffffff;--font:'Inter',system-ui,sans-serif;
+  --nav-h:60px;
+}
+body{font-family:var(--font);background:var(--gray-50);color:var(--gray-800);line-height:1.5;min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:var(--white);border-bottom:1px solid var(--gray-200);display:flex;align-items:center;padding:0 24px;gap:8px;z-index:999;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--green-700);margin-right:16px;white-space:nowrap}
+.logo-icon{width:32px;height:32px;background:var(--green-600);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:18px;height:18px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-links{display:flex;gap:2px;flex:1;overflow:hidden}
+.nav-link{padding:6px 10px;border-radius:6px;font-size:13px;color:var(--gray-600);cursor:pointer;white-space:nowrap;transition:all .15s;border:none;background:none;font-family:inherit}
+.nav-link:hover{background:var(--gray-100);color:var(--gray-800)}
+.nav-link.active{background:var(--green-50);color:var(--green-700);font-weight:500}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.btn{padding:7px 14px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;border:none;font-family:inherit}
+.btn-outline{background:none;border:1px solid var(--gray-300);color:var(--gray-700)}
+.btn-outline:hover{background:var(--gray-50);border-color:var(--gray-400)}
+.btn-primary{background:var(--green-600);color:white}
+.btn-primary:hover{background:var(--green-700)}
+.btn-sm{padding:5px 10px;font-size:12px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--green-100);color:var(--green-700);font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* LAYOUT */
+.page{display:none;padding-top:var(--nav-h)}
+.page.active{display:block}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#052e16 0%,#14532d 40%,#166534 70%,#1a7a40 100%);min-height:88vh;display:flex;align-items:center;padding:80px 48px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-content{max-width:640px;z-index:1;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:5px 12px;font-size:12px;color:rgba(255,255,255,.85);margin-bottom:24px}
+.hero h1{font-size:52px;font-weight:800;color:white;line-height:1.1;margin-bottom:20px;letter-spacing:-1px}
+.hero h1 span{color:var(--green-400)}
+.hero p{font-size:18px;color:rgba(255,255,255,.75);margin-bottom:32px;max-width:480px;line-height:1.6}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-btn-primary{background:var(--green-500);color:white;padding:13px 24px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:all .15s}
+.hero-btn-primary:hover{background:var(--green-400);transform:translateY(-1px)}
+.hero-btn-secondary{background:rgba(255,255,255,.1);color:white;padding:13px 24px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;border:1px solid rgba(255,255,255,.2);font-family:inherit;transition:all .15s}
+.hero-btn-secondary:hover{background:rgba(255,255,255,.15)}
+.hero-stats{display:flex;gap:40px;margin-top:52px;padding-top:32px;border-top:1px solid rgba(255,255,255,.1)}
+.hero-stat .number{font-size:30px;font-weight:700;color:white}
+.hero-stat .label{font-size:13px;color:rgba(255,255,255,.6)}
+.hero-visual{position:absolute;right:0;top:0;bottom:0;width:46%;display:flex;align-items:center;justify-content:center}
+.hero-card-stack{position:relative;width:360px}
+.weather-card-hero{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;margin-bottom:-10px;position:relative}
+.market-card-hero{background:rgba(255,255,255,.06);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px}
+
+/* STATS BAR */
+.stats-bar{background:white;border-bottom:1px solid var(--gray-200);padding:20px 48px;display:flex;gap:0;overflow:hidden}
+.stat-item{flex:1;text-align:center;padding:8px 16px;border-right:1px solid var(--gray-100)}
+.stat-item:last-child{border-right:none}
+.stat-item .n{font-size:24px;font-weight:700;color:var(--green-700)}
+.stat-item .l{font-size:12px;color:var(--gray-500);margin-top:2px}
+
+/* SECTION */
+.section{padding:64px 48px}
+.section-alt{background:white}
+.section-header{text-align:center;margin-bottom:48px}
+.section-header h2{font-size:32px;font-weight:700;color:var(--gray-900);margin-bottom:8px}
+.section-header p{color:var(--gray-500);font-size:16px;max-width:480px;margin:0 auto}
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--green-50);color:var(--green-700);border:1px solid var(--green-200);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:500;margin-bottom:12px}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:white;border:1px solid var(--gray-200);border-radius:12px;padding:20px;transition:all .2s}
+.card:hover{border-color:var(--green-300);box-shadow:0 4px 16px rgba(22,163,74,.08);transform:translateY(-2px)}
+.card-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:22px}
+.card h3{font-size:15px;font-weight:600;margin-bottom:6px;color:var(--gray-800)}
+.card p{font-size:13px;color:var(--gray-500);line-height:1.5}
+.card-green{background:var(--green-600);color:white;border-color:var(--green-600)}
+.card-green h3,.card-green p{color:white}
+.card-green:hover{background:var(--green-700);border-color:var(--green-700)}
+
+/* DASHBOARD */
+.dash-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - var(--nav-h));gap:0}
+.sidebar{background:white;border-right:1px solid var(--gray-200);padding:20px 0;position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));overflow-y:auto}
+.sidebar-section{padding:8px 12px 4px;font-size:11px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.6px;margin-top:8px}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:13px;color:var(--gray-600);cursor:pointer;transition:all .15s;border-left:3px solid transparent}
+.sidebar-item:hover{background:var(--gray-50);color:var(--gray-800)}
+.sidebar-item.active{background:var(--green-50);color:var(--green-700);border-left-color:var(--green-600);font-weight:500}
+.sidebar-item i{width:18px;text-align:center;font-size:16px}
+.dash-main{padding:28px;background:var(--gray-50)}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.dash-header h2{font-size:22px;font-weight:700;color:var(--gray-900)}
+.metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.metric{background:white;border:1px solid var(--gray-200);border-radius:10px;padding:16px}
+.metric .label{font-size:12px;color:var(--gray-500);margin-bottom:6px}
+.metric .value{font-size:22px;font-weight:700;color:var(--gray-900)}
+.metric .change{font-size:12px;margin-top:4px}
+.change-up{color:var(--green-600)}
+.change-dn{color:var(--red-500)}
+.metric-icon{float:right;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+
+/* CHART WRAPPER */
+.chart-card{background:white;border:1px solid var(--gray-200);border-radius:12px;padding:20px;margin-bottom:16px}
+.chart-card h3{font-size:15px;font-weight:600;color:var(--gray-800);margin-bottom:4px}
+.chart-card .sub{font-size:12px;color:var(--gray-400);margin-bottom:16px}
+.chart-wrap{position:relative;width:100%;height:200px}
+
+/* MARKETPLACE */
+.market-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.filter-pill{padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid var(--gray-200);background:white;color:var(--gray-600);transition:all .15s;font-family:inherit}
+.filter-pill:hover{border-color:var(--green-400);color:var(--green-700)}
+.filter-pill.active{background:var(--green-600);color:white;border-color:var(--green-600)}
+.search-bar{flex:1;max-width:280px;display:flex;align-items:center;gap:8px;background:white;border:1px solid var(--gray-200);border-radius:8px;padding:7px 12px;font-size:13px}
+.search-bar input{border:none;outline:none;flex:1;font-size:13px;color:var(--gray-700);font-family:inherit;background:none}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.product-card{background:white;border:1px solid var(--gray-200);border-radius:12px;overflow:hidden;transition:all .2s;cursor:pointer}
+.product-card:hover{border-color:var(--green-300);box-shadow:0 4px 16px rgba(0,0,0,.07);transform:translateY(-2px)}
+.product-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.product-info{padding:14px}
+.product-cat{font-size:11px;color:var(--green-600);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.product-name{font-size:14px;font-weight:600;color:var(--gray-800);margin:4px 0}
+.product-price{font-size:16px;font-weight:700;color:var(--green-700)}
+.product-rating{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--gray-400);margin-top:6px}
+.stars{color:#f59e0b}
+
+/* NEWS */
+.news-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.news-feat{border-radius:12px;overflow:hidden;background:white;border:1px solid var(--gray-200);cursor:pointer;transition:all .2s}
+.news-feat:hover{box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.news-feat-img{height:220px;background:linear-gradient(135deg,#14532d,#166534);display:flex;align-items:flex-end;padding:20px;position:relative;overflow:hidden}
+.news-feat-img::before{content:'🌾';font-size:80px;position:absolute;right:20px;top:50%;transform:translateY(-50%);opacity:.3}
+.news-feat-img .news-cat{background:var(--green-500);color:white;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.news-feat-body{padding:20px}
+.news-feat-body h3{font-size:18px;font-weight:700;color:var(--gray-900);margin-bottom:8px;line-height:1.3}
+.news-feat-body p{font-size:14px;color:var(--gray-500);line-height:1.5}
+.news-side{display:flex;flex-direction:column;gap:12px}
+.news-item{background:white;border:1px solid var(--gray-200);border-radius:10px;padding:14px;cursor:pointer;transition:all .15s;display:flex;gap:12px;align-items:flex-start}
+.news-item:hover{border-color:var(--green-200);background:var(--green-50)}
+.news-item-emoji{font-size:28px;flex-shrink:0}
+.news-item-body .cat{font-size:11px;color:var(--green-600);font-weight:600}
+.news-item-body h4{font-size:13px;font-weight:600;color:var(--gray-800);margin:3px 0}
+.news-item-body .date{font-size:11px;color:var(--gray-400)}
+
+/* WEATHER */
+.weather-widget{background:linear-gradient(135deg,#0369a1,#0ea5e9);border-radius:16px;padding:24px;color:white;margin-bottom:16px}
+.weather-current{display:flex;align-items:center;gap:20px;margin-bottom:20px}
+.weather-temp{font-size:56px;font-weight:700}
+.weather-details p{font-size:14px;opacity:.85}
+.weather-forecast{display:flex;gap:8px;overflow-x:auto}
+.forecast-day{background:rgba(255,255,255,.15);border-radius:10px;padding:10px 14px;text-align:center;min-width:72px}
+.forecast-day .day{font-size:11px;opacity:.7;margin-bottom:4px}
+.forecast-day .icon{font-size:20px;margin:4px 0}
+.forecast-day .temp{font-size:14px;font-weight:600}
+
+/* ALERTS */
+.alert-strip{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:8px}
+.alert-warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.alert-info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
+.alert-succ{background:#f0fdf4;border:1px solid var(--green-200);color:var(--green-800)}
+.alert-dang{background:#fef2f2;border:1px solid #fecaca;color:var(--red-600)}
+
+/* MAP PLACEHOLDER */
+.map-ph{background:var(--green-50);border:1px solid var(--green-200);border-radius:12px;height:280px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--green-600)}
+.map-ph .map-icon{font-size:48px}
+
+/* TABLE */
+table.dt{width:100%;border-collapse:collapse;font-size:13px}
+table.dt th{text-align:left;padding:10px 14px;background:var(--gray-50);color:var(--gray-500);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--gray-200)}
+table.dt td{padding:12px 14px;border-bottom:1px solid var(--gray-100);color:var(--gray-700)}
+table.dt tr:hover td{background:var(--gray-50)}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:500}
+.badge-green{background:var(--green-100);color:var(--green-700)}
+.badge-amber{background:var(--earth-100);color:var(--earth-700)}
+.badge-red{background:var(--red-100);color:var(--red-600)}
+.badge-blue{background:#dbeafe;color:#1e40af}
+.badge-gray{background:var(--gray-100);color:var(--gray-600)}
+
+/* FOOTER */
+footer{background:var(--gray-900);color:var(--gray-400);padding:48px;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo-txt{font-size:20px;font-weight:700;color:white;margin-bottom:10px}
+.footer-brand p{font-size:13px;line-height:1.6}
+.footer-col h4{color:white;font-size:13px;font-weight:600;margin-bottom:14px}
+.footer-col a{display:block;color:var(--gray-400);font-size:13px;margin-bottom:8px;cursor:pointer;text-decoration:none;transition:color .15s}
+.footer-col a:hover{color:white}
+.footer-bottom{border-top:1px solid var(--gray-700);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.footer-badges{display:flex;gap:8px}
+.footer-badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--gray-400)}
+
+/* KNOWLEDGE */
+.kb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.kb-card{background:white;border:1px solid var(--gray-200);border-radius:12px;padding:20px;cursor:pointer;transition:all .2s}
+.kb-card:hover{border-color:var(--green-300);transform:translateY(-2px)}
+.kb-icon{font-size:36px;margin-bottom:12px}
+.kb-type{font-size:11px;color:var(--green-600);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+
+/* ABOUT */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.team-card{background:white;border:1px solid var(--gray-200);border-radius:12px;padding:20px;text-align:center;transition:all .2s}
+.team-card:hover{border-color:var(--green-300);transform:translateY(-2px)}
+.team-avatar{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}
+.team-card h4{font-size:14px;font-weight:600;color:var(--gray-800)}
+.team-card .role{font-size:12px;color:var(--gray-400)}
+
+/* AI FEATURE */
+.ai-chat{background:white;border:1px solid var(--gray-200);border-radius:12px;overflow:hidden}
+.ai-chat-header{background:var(--green-700);color:white;padding:14px 18px;display:flex;align-items:center;gap:10px}
+.ai-chat-header .dot{width:8px;height:8px;background:var(--green-400);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.ai-chat-body{padding:16px;height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.ai-msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.5}
+.ai-msg.bot{background:var(--green-50);color:var(--green-900);border:1px solid var(--green-100);align-self:flex-start;border-bottom-left-radius:4px}
+.ai-msg.user{background:var(--green-600);color:white;align-self:flex-end;border-bottom-right-radius:4px}
+.ai-input-row{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--gray-200)}
+.ai-input{flex:1;border:1px solid var(--gray-200);border-radius:8px;padding:8px 12px;font-size:13px;outline:none;font-family:inherit}
+.ai-input:focus{border-color:var(--green-400)}
+.ai-send{background:var(--green-600);color:white;border:none;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:500}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.contact-form-wrap{background:white;border:1px solid var(--gray-200);border-radius:12px;padding:28px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:500;color:var(--gray-700);margin-bottom:6px}
+.form-group input,.form-group textarea,.form-group select{width:100%;border:1px solid var(--gray-200);border-radius:8px;padding:9px 12px;font-size:14px;outline:none;font-family:inherit;color:var(--gray-800);background:white;transition:border .15s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--green-400)}
+.form-group textarea{min-height:100px;resize:vertical}
+.contact-info{display:flex;flex-direction:column;gap:16px}
+.info-card{background:white;border:1px solid var(--gray-200);border-radius:12px;padding:18px;display:flex;align-items:flex-start;gap:14px}
+.info-icon{width:40px;height:40px;border-radius:10px;background:var(--green-50);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.info-card h4{font-size:14px;font-weight:600;color:var(--gray-800);margin-bottom:3px}
+.info-card p{font-size:13px;color:var(--gray-500)}
+
+/* PROGRESS BAR */
+.progress-wrap{margin-bottom:12px}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--gray-600);margin-bottom:4px}
+.progress-bar{height:6px;background:var(--gray-100);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;background:var(--green-500);transition:width .8s ease}
+
+/* TABS within page */
+.page-tabs{display:flex;gap:4px;border-bottom:1px solid var(--gray-200);padding:0 48px;background:white;overflow-x:auto}
+.page-tab{padding:14px 18px;font-size:14px;color:var(--gray-500);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;font-family:inherit;background:none;border-top:none;border-left:none;border-right:none}
+.page-tab.active{color:var(--green-700);border-bottom-color:var(--green-600);font-weight:500}
+.page-tab:hover{color:var(--gray-700)}
+.tab-content{display:none;padding:32px 48px}
+.tab-content.active{display:block}
+
+/* CROP MONITORING */
+.ndvi-bar{height:24px;border-radius:6px;background:linear-gradient(to right,#dc2626,#f59e0b,#22c55e,#15803d);margin:12px 0;position:relative}
+.ndvi-marker{position:absolute;top:-6px;width:2px;height:36px;background:var(--gray-800);border-radius:1px}
+.ndvi-marker::after{content:attr(data-val);position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--gray-700);white-space:nowrap}
+
+/* SOIL */
+.soil-nutrients{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.nutrient-card{background:white;border:1px solid var(--gray-200);border-radius:10px;padding:16px;text-align:center}
+.nutrient-val{font-size:24px;font-weight:700;color:var(--green-700)}
+.nutrient-name{font-size:12px;color:var(--gray-500);margin-top:4px}
+.nutrient-status{font-size:11px;margin-top:6px}
+
+/* MOBILE PREVIEW */
+.mobile-wrap{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;padding:40px 20px}
+.mobile-frame{width:220px;border:3px solid var(--gray-800);border-radius:28px;overflow:hidden;background:white;box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.mobile-notch{height:24px;background:var(--gray-800);display:flex;align-items:center;justify-content:center}
+.mobile-notch::after{content:'';width:48px;height:6px;background:var(--gray-700);border-radius:3px}
+.mobile-screen{height:380px;overflow-y:auto}
+.mobile-nav-bar{background:var(--green-700);color:white;padding:10px 14px;font-size:12px;font-weight:600}
+.mobile-content{padding:12px}
+
+/* UTIL */
+.flex{display:flex}
+.flex-between{display:flex;justify-content:space-between;align-items:center}
+.gap-8{gap:8px}
+.gap-12{gap:12px}
+.gap-16{gap:16px}
+.mt-8{margin-top:8px}
+.mt-12{margin-top:12px}
+.mt-16{margin-top:16px}
+.mt-24{margin-top:24px}
+.text-sm{font-size:13px}
+.text-xs{font-size:12px}
+.text-muted{color:var(--gray-400)}
+.text-green{color:var(--green-600)}
+.font-bold{font-weight:700}
+.mb-16{margin-bottom:16px}
+.hidden{display:none!important}
+.role-selector{padding:6px 12px;border-radius:7px;border:1px solid var(--gray-200);font-size:13px;font-family:inherit;background:white;color:var(--gray-700);cursor:pointer}
+
+/* NOTIFICATION DOT */
+.notif-dot{width:18px;height:18px;background:var(--red-500);color:white;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;position:absolute;top:-6px;right:-6px}
+.rel{position:relative;display:inline-flex}
+
+/* AI DISEASE */
+.disease-upload{border:2px dashed var(--gray-200);border-radius:12px;padding:40px;text-align:center;cursor:pointer;transition:all .2s}
+.disease-upload:hover{border-color:var(--green-400);background:var(--green-50)}
+.disease-result{background:white;border:1px solid var(--gray-200);border-radius:12px;padding:20px}
+.confidence-bar{height:8px;border-radius:4px;background:var(--gray-100);overflow:hidden;margin:8px 0}
+.confidence-fill{height:100%;border-radius:4px;background:var(--green-500)}
+
+/* MARKET PRICE TABLE */
+.price-up{color:var(--green-600);font-weight:600}
+.price-dn{color:var(--red-500);font-weight:600}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--gray-200);border-radius:2px}
+
+/* RESPONSIVE adjustments */
+@media(max-width:700px){
+  .hero{padding:40px 20px 32px}
+  .hero h1{font-size:30px}
+  .stats-bar{padding:16px 20px}
+  .section{padding:40px 20px}
+  .tab-content{padding:20px}
+  .page-tabs{padding:0 16px}
+  .footer-grid{grid-template-columns:1fr}
+  .dash-layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .news-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .metric-row{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{gap:20px}
+  .hero-visual{display:none}
+}
+</style>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm4 12H8v-1c0-2.67 5.33-4 8-4v5z" fill="none" stroke="white" stroke-width="1.5"/></svg>
+    </div>
+    AgriConnect Pro
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('about')">About</button>
+    <button class="nav-link" onclick="showPage('services')">Services</button>
+    <button class="nav-link" onclick="showPage('marketplace')">Marketplace</button>
+    <button class="nav-link" onclick="showPage('news')">News</button>
+    <button class="nav-link" onclick="showPage('knowledge')">Knowledge</button>
+    <button class="nav-link" onclick="showPage('contact')">Contact</button>
+    <button class="nav-link" onclick="showPage('dashboard')">Dashboard</button>
+  </div>
+  <div class="nav-right">
+    <select class="role-selector" onchange="setRole(this.value)">
+      <option value="farmer">👨‍🌾 Farmer</option>
+      <option value="buyer">🛒 Buyer</option>
+      <option value="agronomist">🔬 Agronomist</option>
+      <option value="admin">⚙️ Admin</option>
+      <option value="extension">📋 Extension Officer</option>
+    </select>
+    <div class="rel">
+      <button class="btn btn-outline btn-sm">🔔</button>
+      <span class="notif-dot">3</span>
+    </div>
+    <div class="avatar">JM</div>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HOME ═══════════════════ -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🌱 Now serving 50,000+ farmers across East Africa</div>
+      <h1>Smart Farming<br>for a <span>Better Harvest</span></h1>
+      <p>AgriConnect Pro brings precision agriculture, real-time market prices, AI-powered crop diagnosis, and expert advisory services to every farmer — from smallholders to commercial enterprises.</p>
+      <div class="hero-btns">
+        <button class="hero-btn-primary" onclick="showPage('dashboard')">Open Dashboard →</button>
+        <button class="hero-btn-secondary" onclick="showPage('marketplace')">Explore Marketplace</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="number">54K+</div><div class="label">Active Farmers</div></div>
+        <div class="hero-stat"><div class="number">12</div><div class="label">Countries</div></div>
+        <div class="hero-stat"><div class="number">$8.4M</div><div class="label">Produce Traded</div></div>
+        <div class="hero-stat"><div class="number">94%</div><div class="label">Yield Improvement</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="weather-card-hero" style="z-index:2">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <div style="color:rgba(255,255,255,.7);font-size:12px">📍 Kampala, Uganda</div>
+            <div style="color:rgba(255,255,255,.6);font-size:11px">Live</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div style="font-size:42px;color:white;font-weight:700">26°C</div>
+            <div><div style="color:white;font-size:14px;font-weight:600">⛅ Partly Cloudy</div><div style="color:rgba(255,255,255,.6);font-size:12px;margin-top:2px">Humidity: 72% · Wind: 12 km/h</div></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <div style="text-align:center;flex:1;background:rgba(255,255,255,.1);border-radius:8px;padding:6px"><div style="font-size:10px;color:rgba(255,255,255,.6)">Mon</div><div style="font-size:16px">🌧️</div><div style="font-size:12px;color:white;font-weight:600">24°</div></div>
+            <div style="text-align:center;flex:1;background:rgba(255,255,255,.1);border-radius:8px;padding:6px"><div style="font-size:10px;color:rgba(255,255,255,.6)">Tue</div><div style="font-size:16px">☀️</div><div style="font-size:12px;color:white;font-weight:600">29°</div></div>
+            <div style="text-align:center;flex:1;background:rgba(255,255,255,.1);border-radius:8px;padding:6px"><div style="font-size:10px;color:rgba(255,255,255,.6)">Wed</div><div style="font-size:16px">⛅</div><div style="font-size:12px;color:white;font-weight:600">27°</div></div>
+            <div style="text-align:center;flex:1;background:rgba(255,255,255,.1);border-radius:8px;padding:6px"><div style="font-size:10px;color:rgba(255,255,255,.6)">Thu</div><div style="font-size:16px">☀️</div><div style="font-size:12px;color:white;font-weight:600">31°</div></div>
+            <div style="text-align:center;flex:1;background:rgba(255,255,255,.1);border-radius:8px;padding:6px"><div style="font-size:10px;color:rgba(255,255,255,.6)">Fri</div><div style="font-size:16px">🌦️</div><div style="font-size:12px;color:white;font-weight:600">25°</div></div>
+          </div>
+        </div>
+        <div class="market-card-hero" style="margin-top:12px">
+          <div style="color:rgba(255,255,255,.7);font-size:11px;margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px">📈 Market Prices Today</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:rgba(255,255,255,.8);font-size:13px">Maize (100kg)</span><span style="color:#4ade80;font-size:14px;font-weight:700">UGX 65,000 <span style="font-size:11px">↑2.3%</span></span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:rgba(255,255,255,.8);font-size:13px">Beans (100kg)</span><span style="color:#4ade80;font-size:14px;font-weight:700">UGX 182,000 <span style="font-size:11px">↑5.1%</span></span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:rgba(255,255,255,.8);font-size:13px">Coffee (kg)</span><span style="color:#f87171;font-size:14px;font-weight:700">UGX 8,200 <span style="font-size:11px">↓1.2%</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item"><div class="n">2.4M</div><div class="l">Acres Managed</div></div>
+    <div class="stat-item"><div class="n">98K</div><div class="l">Crop Diagnoses</div></div>
+    <div class="stat-item"><div class="n">340+</div><div class="l">Agronomist Partners</div></div>
+    <div class="stat-item"><div class="n">127</div><div class="l">Cooperatives</div></div>
+    <div class="stat-item"><div class="n">4.8★</div><div class="l">App Rating</div></div>
+  </div>
+
+  <!-- SERVICES PREVIEW -->
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">✦ What We Offer</div>
+      <h2>Everything Your Farm Needs</h2>
+      <p>From precision monitoring to financial planning, AgriConnect Pro is your complete agricultural management partner.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card" onclick="showPage('dashboard')"><div class="card-icon" style="background:#f0fdf4">🌡️</div><h3>Crop Monitoring</h3><p>Satellite imagery, NDVI analysis, and real-time crop health tracking for your fields.</p></div>
+      <div class="card" onclick="showPage('marketplace')"><div class="card-icon" style="background:#fff7ed">🛒</div><h3>Agri Marketplace</h3><p>Buy seeds, fertilizers, equipment, and sell your produce directly to buyers.</p></div>
+      <div class="card"><div class="card-icon" style="background:#eff6ff">🤖</div><h3>AI Disease Detection</h3><p>Upload a photo of your crop and get instant diagnosis with treatment recommendations.</p></div>
+      <div class="card"><div class="card-icon" style="background:#fdf4ff">🌧️</div><h3>Weather Intelligence</h3><p>Hyper-local 7-day forecasts, rainfall predictions, and crop-specific pest risk alerts.</p></div>
+      <div class="card"><div class="card-icon" style="background:#fefce8">💰</div><h3>Financial Services</h3><p>Track income, manage expenses, access micro-loans, and plan your farm budget.</p></div>
+      <div class="card card-green" onclick="showPage('dashboard')"><div class="card-icon">🚀</div><h3>Get Started Free</h3><p>Join 54,000+ farmers already using AgriConnect Pro to transform their operations.</p></div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="section section-alt">
+    <div class="section-header">
+      <div class="tag">❝ Success Stories</div>
+      <h2>Farmers Transforming Their Lives</h2>
+    </div>
+    <div class="cards-grid">
+      <div class="card" style="border-top:3px solid var(--green-500)">
+        <div style="font-size:32px;margin-bottom:10px">👨‍🌾</div>
+        <p style="font-style:italic;color:var(--gray-600);margin-bottom:14px">"AgriConnect's crop monitoring helped me detect leaf rust early. I saved 80% of my wheat harvest that season."</p>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-800)">James Mwangi</div>
+        <div style="font-size:12px;color:var(--gray-400)">Wheat Farmer, Kenya · 120 acres</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--earth-500)">
+        <div style="font-size:32px;margin-bottom:10px">👩‍🌾</div>
+        <p style="font-style:italic;color:var(--gray-600);margin-bottom:14px">"The marketplace connected me directly to buyers in Nairobi. I now earn 40% more for my tomatoes."</p>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-800)">Fatuma Nakato</div>
+        <div style="font-size:12px;color:var(--gray-400)">Horticulturist, Uganda · 8 acres</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--sky-500)">
+        <div style="font-size:32px;margin-bottom:10px">🤝</div>
+        <p style="font-style:italic;color:var(--gray-600);margin-bottom:14px">"Our 200-member cooperative uses AgriConnect to coordinate group buying, saving us 35% on fertilizer costs."</p>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-800)">Samuel Ochieng</div>
+        <div style="font-size:12px;color:var(--gray-400)">Cooperative Manager, Tanzania</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTNER LOGOS -->
+  <div class="section" style="padding:32px 48px">
+    <div style="text-align:center;font-size:12px;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:20px">Trusted by leading organizations</div>
+    <div style="display:flex;gap:32px;align-items:center;justify-content:center;flex-wrap:wrap;opacity:.5">
+      <div style="font-size:18px;font-weight:700;color:var(--gray-500)">USAID</div>
+      <div style="font-size:18px;font-weight:700;color:var(--gray-500)">FAO</div>
+      <div style="font-size:18px;font-weight:700;color:var(--gray-500)">World Bank</div>
+      <div style="font-size:18px;font-weight:700;color:var(--gray-500)">AGRA</div>
+      <div style="font-size:18px;font-weight:700;color:var(--gray-500)">GIZ</div>
+      <div style="font-size:18px;font-weight:700;color:var(--gray-500)">Bayer</div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div style="background:var(--green-700);padding:48px;text-align:center">
+    <h2 style="color:white;font-size:26px;margin-bottom:8px">Get Weekly Farm Intelligence</h2>
+    <p style="color:rgba(255,255,255,.7);margin-bottom:24px">Weather alerts, market prices, crop tips, and agricultural news — direct to your inbox.</p>
+    <div style="display:flex;gap:8px;max-width:400px;margin:0 auto">
+      <input style="flex:1;padding:11px 14px;border-radius:8px;border:none;font-size:14px;outline:none" placeholder="Enter your email">
+      <button class="btn-primary btn" style="white-space:nowrap">Subscribe Free</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-txt">🌿 AgriConnect Pro</div>
+        <p>Empowering Africa's farmers with technology, data, and market access since 2019. Building a food-secure continent one harvest at a time.</p>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <div style="background:rgba(255,255,255,.1);border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer">𝕏 Twitter</div>
+          <div style="background:rgba(255,255,255,.1);border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer">📘 Facebook</div>
+          <div style="background:rgba(255,255,255,.1);border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer">💼 LinkedIn</div>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><a>Dashboard</a><a>Marketplace</a><a>Crop Monitoring</a><a>Weather</a><a>AI Disease Detection</a></div>
+      <div class="footer-col"><h4>Company</h4><a>About Us</a><a>Careers</a><a>Press</a><a>Partners</a><a>Blog</a></div>
+      <div class="footer-col"><h4>Support</h4><a>Help Center</a><a>Contact Us</a><a>API Docs</a><a>Privacy Policy</a><a>Terms of Service</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AgriConnect Pro. All rights reserved.</span>
+      <div class="footer-badges">
+        <div class="footer-badge">🔒 SSL Secured</div>
+        <div class="footer-badge">✓ GDPR Compliant</div>
+        <div class="footer-badge">🌍 ISO 27001</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════ ABOUT ═══════════════════ -->
+<div class="page" id="page-about">
+  <div style="background:linear-gradient(135deg,#052e16,#166534);padding:80px 48px 60px;color:white">
+    <div class="tag" style="background:rgba(255,255,255,.1);color:white;border-color:rgba(255,255,255,.2)">Our Story</div>
+    <h1 style="font-size:42px;font-weight:800;margin:12px 0 16px;line-height:1.1">Agriculture is our<br>life's work</h1>
+    <p style="font-size:16px;opacity:.8;max-width:500px;line-height:1.6">Founded in 2019 by a team of agronomists, data scientists, and farmers, AgriConnect Pro was born from a simple belief: every farmer deserves access to the tools and data that large agribusinesses take for granted.</p>
+  </div>
+
+  <div class="section">
+    <div class="cards-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:48px">
+      <div class="metric"><div class="label">Countries</div><div class="value" style="color:var(--green-600)">12</div></div>
+      <div class="metric"><div class="label">Farmers Served</div><div class="value" style="color:var(--green-600)">54K+</div></div>
+      <div class="metric"><div class="label">Yield Improvement</div><div class="value" style="color:var(--green-600)">+37%</div></div>
+      <div class="metric"><div class="label">Team Members</div><div class="value" style="color:var(--green-600)">180+</div></div>
+    </div>
+
+    <div class="section-header">
+      <div class="tag">Meet the Team</div>
+      <h2>The People Behind AgriConnect</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-avatar" style="background:var(--green-100);color:var(--green-700)">AN</div><h4>Amara Nkosi</h4><div class="role">CEO & Co-founder</div></div>
+      <div class="team-card"><div class="team-avatar" style="background:#eff6ff;color:#1e40af">DJ</div><h4>David Juma</h4><div class="role">CTO & Co-founder</div></div>
+      <div class="team-card"><div class="team-avatar" style="background:#fdf4ff;color:#7c3aed">RK</div><h4>Rose Kamau</h4><div class="role">Head of Agronomy</div></div>
+      <div class="team-card"><div class="team-avatar" style="background:var(--earth-100);color:var(--earth-700)">SO</div><h4>Samuel Owusu</h4><div class="role">VP Product</div></div>
+      <div class="team-card"><div class="team-avatar" style="background:#fee2e2;color:var(--red-600)">LN</div><h4>Lilian Nyambura</h4><div class="role">Head of Partnerships</div></div>
+      <div class="team-card"><div class="team-avatar" style="background:#f0f9ff;color:#0369a1">MB</div><h4>Mohamed Bah</h4><div class="role">Lead Data Scientist</div></div>
+    </div>
+  </div>
+
+  <div class="section section-alt">
+    <div class="section-header"><h2>Our Certifications</h2></div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon" style="font-size:32px">🏆</div><h3>GSMA AgriTech Award 2024</h3><p>Best Digital Agriculture Platform in Sub-Saharan Africa</p></div>
+      <div class="card"><div class="card-icon" style="font-size:32px">🌍</div><h3>UN SDG Champion</h3><p>Recognized for contributions to SDG 2 (Zero Hunger)</p></div>
+      <div class="card"><div class="card-icon" style="font-size:32px">🔒</div><h3>ISO 27001 Certified</h3><p>International standard for information security management</p></div>
+      <div class="card"><div class="card-icon" style="font-size:32px">✅</div><h3>GDPR Compliant</h3><p>Full compliance with EU data protection regulations</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SERVICES ═══════════════════ -->
+<div class="page" id="page-services">
+  <div style="background:linear-gradient(135deg,#052e16,#166534);padding:60px 48px;color:white;text-align:center">
+    <div class="tag" style="background:rgba(255,255,255,.1);color:white;border-color:rgba(255,255,255,.2);margin:0 auto 12px">Our Services</div>
+    <h1 style="font-size:38px;font-weight:800;margin-bottom:12px">Complete Agricultural Solutions</h1>
+    <p style="opacity:.75;max-width:500px;margin:0 auto;font-size:16px">Eight integrated service pillars covering every dimension of modern farming operations.</p>
+  </div>
+
+  <div class="section">
+    <div class="cards-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+      <div class="card"><div class="card-icon" style="background:#f0fdf4;font-size:28px">🌾</div><h3>Farm Management</h3><p>Manage multiple farms, map fields with GPS boundaries, schedule activities, and track all farm operations in one place.</p><div style="margin-top:14px"><span class="badge badge-green">Most Popular</span></div></div>
+      <div class="card"><div class="card-icon" style="background:#eff6ff;font-size:28px">📡</div><h3>Precision Agriculture</h3><p>Satellite imagery, NDVI analysis, and drone integration for data-driven farming decisions at field level.</p></div>
+      <div class="card"><div class="card-icon" style="background:#fdf4ff;font-size:28px">🔍</div><h3>Crop Monitoring</h3><p>Real-time crop health indices, growth stage tracking, yield prediction models, and early stress detection.</p></div>
+      <div class="card"><div class="card-icon" style="background:#fff7ed;font-size:28px">🐄</div><h3>Livestock Management</h3><p>Animal profiles, health records, vaccination scheduling, breeding management, and production tracking.</p></div>
+      <div class="card"><div class="card-icon" style="background:#fefce8;font-size:28px">🚜</div><h3>Equipment Rental</h3><p>Access to tractors, harvesters, and irrigation systems through our cooperative equipment sharing network.</p></div>
+      <div class="card"><div class="card-icon" style="background:#f0fdf4;font-size:28px">🧑‍🏫</div><h3>Agricultural Consulting</h3><p>Connect with certified agronomists for personalized advice on soil management, pest control, and crop planning.</p></div>
+      <div class="card"><div class="card-icon" style="background:#f0f9ff;font-size:28px">💳</div><h3>Financial Services</h3><p>Micro-loans, crop insurance, savings schemes, and income/expense tracking tailored to agricultural cycles.</p></div>
+      <div class="card"><div class="card-icon" style="background:#fdf4ff;font-size:28px">🔗</div><h3>Supply Chain</h3><p>End-to-end traceability from farm to fork, cold chain management, and logistics coordination.</p></div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="section section-alt">
+    <div class="section-header"><div class="tag">Pricing</div><h2>Plans for Every Farmer</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:800px;margin:0 auto">
+      <div class="card" style="text-align:center"><h3 style="font-size:18px">Free</h3><div style="font-size:28px;font-weight:700;color:var(--gray-900);margin:12px 0">UGX 0<span style="font-size:14px;font-weight:400;color:var(--gray-400)">/mo</span></div><p style="font-size:12px;color:var(--gray-400);margin-bottom:16px">For smallholders getting started</p><div style="text-align:left;font-size:13px;color:var(--gray-600)"><div style="padding:4px 0">✓ 1 farm profile</div><div style="padding:4px 0">✓ Basic weather</div><div style="padding:4px 0">✓ Market prices</div><div style="padding:4px 0">✓ Community forum</div></div><button class="btn btn-outline" style="width:100%;margin-top:16px">Get Started</button></div>
+      <div class="card" style="text-align:center;border:2px solid var(--green-500);position:relative"><div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--green-500);color:white;padding:3px 14px;border-radius:12px;font-size:12px;font-weight:600">Most Popular</div><h3 style="font-size:18px">Pro</h3><div style="font-size:28px;font-weight:700;color:var(--green-700);margin:12px 0">UGX 25K<span style="font-size:14px;font-weight:400;color:var(--gray-400)">/mo</span></div><p style="font-size:12px;color:var(--gray-400);margin-bottom:16px">For serious commercial farmers</p><div style="text-align:left;font-size:13px;color:var(--gray-600)"><div style="padding:4px 0">✓ Unlimited farms</div><div style="padding:4px 0">✓ Crop monitoring</div><div style="padding:4px 0">✓ AI diagnostics</div><div style="padding:4px 0">✓ Financial tools</div><div style="padding:4px 0">✓ Expert advisory</div></div><button class="btn btn-primary btn" style="width:100%;margin-top:16px">Start Pro Trial</button></div>
+      <div class="card" style="text-align:center;background:var(--gray-900);border-color:var(--gray-700)"><h3 style="font-size:18px;color:white">Enterprise</h3><div style="font-size:28px;font-weight:700;color:var(--green-400);margin:12px 0">Custom</div><p style="font-size:12px;color:var(--gray-400);margin-bottom:16px">For cooperatives & organizations</p><div style="text-align:left;font-size:13px;color:var(--gray-400)"><div style="padding:4px 0">✓ Everything in Pro</div><div style="padding:4px 0">✓ Cooperative tools</div><div style="padding:4px 0">✓ API access</div><div style="padding:4px 0">✓ Dedicated support</div><div style="padding:4px 0">✓ SLA guarantee</div></div><button class="btn btn-outline" style="width:100%;margin-top:16px;color:white;border-color:var(--gray-600)">Contact Sales</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MARKETPLACE ═══════════════════ -->
+<div class="page" id="page-marketplace">
+  <div style="background:var(--green-700);padding:32px 48px">
+    <h1 style="color:white;font-size:28px;font-weight:700;margin-bottom:4px">AgriConnect Marketplace</h1>
+    <p style="color:rgba(255,255,255,.7);font-size:14px">Buy directly from producers · Sell to 10,000+ verified buyers · Trusted escrow payments</p>
+  </div>
+
+  <div style="padding:24px 48px">
+    <div class="market-filters">
+      <div class="search-bar"><span>🔍</span><input placeholder="Search seeds, fertilizers, machinery..."></div>
+      <button class="filter-pill active" onclick="filterCat(this,'all')">All Products</button>
+      <button class="filter-pill" onclick="filterCat(this,'seeds')">🌱 Seeds</button>
+      <button class="filter-pill" onclick="filterCat(this,'fertilizer')">🧪 Fertilizers</button>
+      <button class="filter-pill" onclick="filterCat(this,'machinery')">🚜 Machinery</button>
+      <button class="filter-pill" onclick="filterCat(this,'produce')">🥬 Produce</button>
+      <button class="filter-pill" onclick="filterCat(this,'livestock')">🐄 Livestock</button>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card" data-cat="seeds"><div class="product-img" style="background:#f0fdf4">🌽</div><div class="product-info"><div class="product-cat">Seeds</div><div class="product-name">DK8031 Maize Seeds (2kg)</div><div class="product-price">UGX 42,000</div><div class="product-rating"><span class="stars">★★★★★</span> 4.9 (342)</div></div></div>
+      <div class="product-card" data-cat="fertilizer"><div class="product-img" style="background:#fefce8">🧪</div><div class="product-info"><div class="product-cat">Fertilizer</div><div class="product-name">NPK 17:17:17 (50kg)</div><div class="product-price">UGX 128,000</div><div class="product-rating"><span class="stars">★★★★☆</span> 4.6 (218)</div></div></div>
+      <div class="product-card" data-cat="machinery"><div class="product-img" style="background:#f0f9ff">🚜</div><div class="product-info"><div class="product-cat">Machinery</div><div class="product-name">Tractor Hire (per day)</div><div class="product-price">UGX 250,000</div><div class="product-rating"><span class="stars">★★★★★</span> 5.0 (89)</div></div></div>
+      <div class="product-card" data-cat="produce"><div class="product-img" style="background:#fdf4ff">🍅</div><div class="product-info"><div class="product-cat">Produce</div><div class="product-name">Fresh Tomatoes (100kg)</div><div class="product-price">UGX 80,000</div><div class="product-rating"><span class="stars">★★★★☆</span> 4.7 (156)</div></div></div>
+      <div class="product-card" data-cat="seeds"><div class="product-img" style="background:#fff7ed">☕</div><div class="product-info"><div class="product-cat">Seeds</div><div class="product-name">Arabica Coffee Seedlings (100)</div><div class="product-price">UGX 35,000</div><div class="product-rating"><span class="stars">★★★★★</span> 4.8 (201)</div></div></div>
+      <div class="product-card" data-cat="fertilizer"><div class="product-img" style="background:#f0fdf4">🌿</div><div class="product-info"><div class="product-cat">Fertilizer</div><div class="product-name">Organic Compost (100kg)</div><div class="product-price">UGX 45,000</div><div class="product-rating"><span class="stars">★★★★☆</span> 4.5 (312)</div></div></div>
+      <div class="product-card" data-cat="livestock"><div class="product-img" style="background:#fdf4ff">🐄</div><div class="product-info"><div class="product-cat">Livestock</div><div class="product-name">Holstein Dairy Cow</div><div class="product-price">UGX 2,800,000</div><div class="product-rating"><span class="stars">★★★★☆</span> 4.6 (44)</div></div></div>
+      <div class="product-card" data-cat="machinery"><div class="product-img" style="background:#eff6ff">💧</div><div class="product-info"><div class="product-cat">Irrigation</div><div class="product-name">Drip Irrigation Kit (1 acre)</div><div class="product-price">UGX 380,000</div><div class="product-rating"><span class="stars">★★★★★</span> 4.9 (127)</div></div></div>
+    </div>
+
+    <!-- MARKET PRICES -->
+    <div class="chart-card mt-24">
+      <h3>Current Market Prices</h3>
+      <div class="sub">Kampala Central Market · Updated 1 hour ago</div>
+      <table class="dt">
+        <tr><th>Commodity</th><th>Unit</th><th>Price (UGX)</th><th>Change</th><th>Trend</th></tr>
+        <tr><td>Maize</td><td>100kg</td><td>65,000</td><td class="price-up">↑ 2.3%</td><td><span class="badge badge-green">Rising</span></td></tr>
+        <tr><td>Beans (K132)</td><td>100kg</td><td>182,000</td><td class="price-up">↑ 5.1%</td><td><span class="badge badge-green">Rising</span></td></tr>
+        <tr><td>Coffee (Arabica)</td><td>1kg</td><td>8,200</td><td class="price-dn">↓ 1.2%</td><td><span class="badge badge-amber">Stable</span></td></tr>
+        <tr><td>Rice (Basmati)</td><td>100kg</td><td>240,000</td><td class="price-up">↑ 0.8%</td><td><span class="badge badge-green">Rising</span></td></tr>
+        <tr><td>Tomatoes</td><td>100kg</td><td>80,000</td><td class="price-dn">↓ 8.4%</td><td><span class="badge badge-red">Falling</span></td></tr>
+        <tr><td>Cassava</td><td>100kg</td><td>48,000</td><td class="price-up">↑ 1.1%</td><td><span class="badge badge-green">Rising</span></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ NEWS ═══════════════════ -->
+<div class="page" id="page-news">
+  <div style="background:var(--green-800);padding:32px 48px">
+    <h1 style="color:white;font-size:28px;font-weight:700;margin-bottom:4px">Agricultural News & Insights</h1>
+    <p style="color:rgba(255,255,255,.7);font-size:14px">Expert analysis · Market intelligence · Policy updates · Research breakthroughs</p>
+  </div>
+  <div style="padding:28px 48px">
+    <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
+      <button class="filter-pill active">All</button>
+      <button class="filter-pill">Market</button>
+      <button class="filter-pill">Climate</button>
+      <button class="filter-pill">Policy</button>
+      <button class="filter-pill">Research</button>
+      <button class="filter-pill">Technology</button>
+    </div>
+    <div class="news-grid">
+      <div class="news-feat">
+        <div class="news-feat-img"><span class="news-cat">FEATURED · MARKET</span></div>
+        <div class="news-feat-body">
+          <h3>East Africa Grain Prices Hit Five-Year High as Regional Demand Surges</h3>
+          <p>Maize and bean prices across Uganda, Kenya, and Tanzania have reached their highest levels since 2021, driven by a combination of strong demand from regional markets and below-average rainfall in key producing regions.</p>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:14px;font-size:12px;color:var(--gray-400)">
+            <span>📅 June 22, 2026</span><span>⏱ 5 min read</span><span>👤 Dr. Sarah Omondi</span>
+          </div>
+        </div>
+      </div>
+      <div class="news-side">
+        <div class="news-item"><div class="news-item-emoji">🤖</div><div class="news-item-body"><div class="cat">TECHNOLOGY</div><h4>New AI Model Can Detect 47 Crop Diseases from a Single Photo</h4><div class="date">June 21, 2026 · 3 min read</div></div></div>
+        <div class="news-item"><div class="news-item-emoji">🌧️</div><div class="news-item-body"><div class="cat">CLIMATE</div><h4>Long Rains Season Forecast: Above Normal Expected in Central Uganda</h4><div class="date">June 20, 2026 · 4 min read</div></div></div>
+        <div class="news-item"><div class="news-item-emoji">💰</div><div class="news-item-body"><div class="cat">POLICY</div><h4>Government Launches $50M Fertilizer Subsidy Program for Smallholders</h4><div class="date">June 19, 2026 · 6 min read</div></div></div>
+        <div class="news-item"><div class="news-item-emoji">🌱</div><div class="news-item-body"><div class="cat">RESEARCH</div><h4>Drought-Resistant Sorghum Varieties Show 60% Higher Yields in Trials</h4><div class="date">June 18, 2026 · 7 min read</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ KNOWLEDGE ═══════════════════ -->
+<div class="page" id="page-knowledge">
+  <div style="background:var(--green-700);padding:32px 48px">
+    <h1 style="color:white;font-size:28px;font-weight:700;margin-bottom:4px">Knowledge Center</h1>
+    <p style="color:rgba(255,255,255,.7);font-size:14px">Farming guides · Video tutorials · Research papers · Expert insights</p>
+  </div>
+  <div class="section">
+    <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
+      <button class="filter-pill active">All</button>
+      <button class="filter-pill">📗 Guides</button>
+      <button class="filter-pill">🎥 Videos</button>
+      <button class="filter-pill">📚 E-Books</button>
+      <button class="filter-pill">🔬 Research</button>
+      <button class="filter-pill">❓ FAQ</button>
+    </div>
+    <div class="kb-grid">
+      <div class="kb-card"><div class="kb-icon">📗</div><div class="kb-type">Guide</div><h3 style="font-size:15px;font-weight:600;margin:6px 0 6px">Complete Guide to Maize Farming</h3><p style="font-size:13px;color:var(--gray-500)">Soil prep, planting density, fertilization, pest control, and harvest.</p><div style="font-size:12px;color:var(--gray-400);margin-top:10px">⏱ 45 min · 8,234 reads</div></div>
+      <div class="kb-card"><div class="kb-icon">🎥</div><div class="kb-type">Video Series</div><h3 style="font-size:15px;font-weight:600;margin:6px 0 6px">Drip Irrigation Setup Masterclass</h3><p style="font-size:13px;color:var(--gray-500)">12-part video series on installing and managing drip systems.</p><div style="font-size:12px;color:var(--gray-400);margin-top:10px">▶ 12 videos · 4h 30m</div></div>
+      <div class="kb-card"><div class="kb-icon">📚</div><div class="kb-type">E-Book</div><h3 style="font-size:15px;font-weight:600;margin:6px 0 6px">Soil Health & Fertility Management</h3><p style="font-size:13px;color:var(--gray-500)">68-page guide on building and maintaining productive soils.</p><div style="font-size:12px;color:var(--gray-400);margin-top:10px">📥 Free download · PDF</div></div>
+      <div class="kb-card"><div class="kb-icon">🔬</div><div class="kb-type">Research Paper</div><h3 style="font-size:15px;font-weight:600;margin:6px 0 6px">Climate-Smart Agriculture in East Africa</h3><p style="font-size:13px;color:var(--gray-500)">Peer-reviewed study on adaptation strategies for smallholder farmers.</p><div style="font-size:12px;color:var(--gray-400);margin-top:10px">📄 32 pages · Makerere Univ.</div></div>
+      <div class="kb-card"><div class="kb-icon">🐄</div><div class="kb-type">Guide</div><h3 style="font-size:15px;font-weight:600;margin:6px 0 6px">Dairy Herd Management Best Practices</h3><p style="font-size:13px;color:var(--gray-500)">Nutrition, health monitoring, milking routines, and production optimization.</p><div style="font-size:12px;color:var(--gray-400);margin-top:10px">⏱ 30 min · 5,118 reads</div></div>
+      <div class="kb-card"><div class="kb-icon">🌱</div><div class="kb-type">Starter Kit</div><h3 style="font-size:15px;font-weight:600;margin:6px 0 6px">Organic Farming Transition Guide</h3><p style="font-size:13px;color:var(--gray-500)">Step-by-step path from conventional to certified organic production.</p><div style="font-size:12px;color:var(--gray-400);margin-top:10px">📦 Includes templates</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CONTACT ═══════════════════ -->
+<div class="page" id="page-contact">
+  <div style="background:var(--green-800);padding:40px 48px">
+    <h1 style="color:white;font-size:28px;font-weight:700;margin-bottom:4px">Contact Us</h1>
+    <p style="color:rgba(255,255,255,.7);font-size:14px">We're here to help — reach out via form, phone, or live chat</p>
+  </div>
+  <div class="section">
+    <div class="contact-grid">
+      <div class="contact-form-wrap">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:20px">Send Us a Message</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="form-group"><label>First Name</label><input placeholder="John"></div>
+          <div class="form-group"><label>Last Name</label><input placeholder="Mwangi"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="john@example.com"></div>
+        <div class="form-group"><label>Phone</label><input placeholder="+256 700 000 000"></div>
+        <div class="form-group"><label>Subject</label><select><option>General Inquiry</option><option>Technical Support</option><option>Partnership</option><option>Press</option></select></div>
+        <div class="form-group"><label>Message</label><textarea placeholder="How can we help you?"></textarea></div>
+        <button class="btn btn-primary" style="width:100%;padding:12px">Send Message</button>
+      </div>
+      <div class="contact-info">
+        <div class="info-card"><div class="info-icon">📍</div><div><h4>Head Office</h4><p>Plot 14, Kololo Hill Drive<br>Kampala, Uganda</p></div></div>
+        <div class="info-card"><div class="info-icon">📞</div><div><h4>Phone</h4><p>+256 414 000 000<br>Mon–Fri 8am–6pm EAT</p></div></div>
+        <div class="info-card"><div class="info-icon">📧</div><div><h4>Email</h4><p>hello@agriconnectpro.com<br>support@agriconnectpro.com</p></div></div>
+        <div class="info-card"><div class="info-icon">💬</div><div><h4>Live Chat</h4><p>Available 24/7 via the chat widget below or on our mobile app.</p></div></div>
+        <div class="alert-succ"><span>🌍</span> Regional offices in Nairobi, Dar es Salaam, Lagos, and Accra.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ DASHBOARD ═══════════════════ -->
+<div class="page" id="page-dashboard">
+  <!-- TAB BAR -->
+  <div style="background:white;border-bottom:1px solid var(--gray-200);padding:0 0 0 220px;display:flex;align-items:center;gap:0;overflow-x:auto">
+    <button class="page-tab active" onclick="showTab('overview',this)" style="padding:14px 20px;border:none">Overview</button>
+    <button class="page-tab" onclick="showTab('crops',this)" style="padding:14px 20px;border:none">Crop Records</button>
+    <button class="page-tab" onclick="showTab('weather',this)" style="padding:14px 20px;border:none">Weather</button>
+    <button class="page-tab" onclick="showTab('soil',this)" style="padding:14px 20px;border:none">Soil & Irrigation</button>
+    <button class="page-tab" onclick="showTab('livestock',this)" style="padding:14px 20px;border:none">Livestock</button>
+    <button class="page-tab" onclick="showTab('finance',this)" style="padding:14px 20px;border:none">Finance</button>
+    <button class="page-tab" onclick="showTab('ai',this)" style="padding:14px 20px;border:none">AI Assistant</button>
+    <button class="page-tab" onclick="showTab('mobile',this)" style="padding:14px 20px;border:none">Mobile App</button>
+  </div>
+
+  <div class="dash-layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div style="padding:16px;border-bottom:1px solid var(--gray-100)">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="avatar" style="width:40px;height:40px;font-size:15px">JM</div>
+          <div><div style="font-size:13px;font-weight:600;color:var(--gray-800)">James Mwangi</div><div style="font-size:11px;color:var(--gray-400)">Pro Farmer · Kampala</div></div>
+        </div>
+      </div>
+      <div class="sidebar-section">Farm</div>
+      <div class="sidebar-item active" onclick="showTab('overview',null)">📊 Overview</div>
+      <div class="sidebar-item" onclick="showTab('crops',null)">🌾 Crop Records</div>
+      <div class="sidebar-item" onclick="showTab('weather',null)">🌤️ Weather</div>
+      <div class="sidebar-item" onclick="showTab('soil',null)">🌱 Soil & Irrigation</div>
+      <div class="sidebar-item" onclick="showTab('livestock',null)">🐄 Livestock</div>
+      <div class="sidebar-section">Finance</div>
+      <div class="sidebar-item" onclick="showTab('finance',null)">💰 Financial Mgmt</div>
+      <div class="sidebar-item">📑 Expense Tracker</div>
+      <div class="sidebar-item">💳 Loans & Credit</div>
+      <div class="sidebar-section">Intelligence</div>
+      <div class="sidebar-item" onclick="showTab('ai',null)">🤖 AI Assistant</div>
+      <div class="sidebar-item">📡 Satellite View</div>
+      <div class="sidebar-item">🔍 Disease Detection</div>
+      <div class="sidebar-section">Account</div>
+      <div class="sidebar-item">⚙️ Settings</div>
+      <div class="sidebar-item">📲 Mobile App</div>
+      <div class="sidebar-item">🚪 Sign Out</div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="dash-main">
+
+      <!-- OVERVIEW TAB -->
+      <div class="tab-content active" id="tab-overview">
+        <div class="dash-header">
+          <div><h2>Good morning, James 👋</h2><div style="font-size:13px;color:var(--gray-400)">Monday, 22 June 2026 · Maize growing season, Week 8</div></div>
+          <button class="btn btn-primary btn-sm">+ Add Farm Record</button>
+        </div>
+
+        <div class="alert-strip alert-warn"><span>⚠️</span><strong>Drought Alert:</strong> Below-normal rainfall forecast for next 14 days. Consider supplemental irrigation.</div>
+        <div class="alert-strip alert-info" style="margin-top:6px"><span>💡</span><strong>Market tip:</strong> Bean prices up 5.1% this week — optimal time to sell stored produce.</div>
+
+        <div class="metric-row" style="margin-top:16px">
+          <div class="metric"><div class="label">Total Revenue (YTD)</div><div class="metric-icon" style="background:#f0fdf4">💰</div><div class="value">UGX 4.8M</div><div class="change change-up">↑ 22% vs last year</div></div>
+          <div class="metric"><div class="label">Active Farm Area</div><div class="metric-icon" style="background:#eff6ff">🗺️</div><div class="value">14.5 ac</div><div class="change change-up">3 farms active</div></div>
+          <div class="metric"><div class="label">Crop Health Index</div><div class="metric-icon" style="background:#fefce8">📊</div><div class="value">87/100</div><div class="change change-dn">↓ 3pts (drought stress)</div></div>
+          <div class="metric"><div class="label">Open Tasks</div><div class="metric-icon" style="background:#fdf4ff">✓</div><div class="value">7</div><div class="change text-muted">2 overdue</div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px">
+          <div>
+            <div class="chart-card">
+              <h3>Yield Trends 2025–2026</h3>
+              <div class="sub">Maize yield (bags/acre) across all farms</div>
+              <div class="chart-wrap" style="height:200px"><canvas id="yieldChart" role="img" aria-label="Line chart showing maize yield trends from 2025 to 2026">Yield data: Jan 18, Feb 22, Mar 19, Apr 24, May 28, Jun 26, Jul 30, Aug 29, Sep 32, Oct 34, Nov 31, Dec 33</canvas></div>
+            </div>
+            <div class="chart-card">
+              <h3>Revenue vs Expenses</h3>
+              <div class="sub">Monthly breakdown in UGX thousands</div>
+              <div class="chart-wrap" style="height:180px"><canvas id="revenueChart" role="img" aria-label="Bar chart of monthly revenue vs expenses">Revenue and expenses by month for 2026</canvas></div>
+            </div>
+          </div>
+          <div>
+            <div class="chart-card">
+              <h3>Crop Mix</h3>
+              <div class="sub">Current season planted area</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:12px;color:var(--gray-500)">
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#16a34a;display:inline-block"></span>Maize 45%</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#0ea5e9;display:inline-block"></span>Beans 25%</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#f59e0b;display:inline-block"></span>Coffee 20%</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#8b5cf6;display:inline-block"></span>Veg 10%</span>
+              </div>
+              <div class="chart-wrap" style="height:160px"><canvas id="cropPieChart" role="img" aria-label="Pie chart of crop mix">Maize 45%, Beans 25%, Coffee 20%, Vegetables 10%</canvas></div>
+            </div>
+            <div class="chart-card">
+              <h3>Soil Health</h3>
+              <div class="sub">Field 1 — Bukasa Plot</div>
+              <div class="progress-wrap"><div class="progress-label"><span>Nitrogen (N)</span><span style="font-weight:600;color:var(--green-600)">72%</span></div><div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div></div>
+              <div class="progress-wrap"><div class="progress-label"><span>Phosphorus (P)</span><span style="font-weight:600;color:var(--earth-600)">48%</span></div><div class="progress-bar"><div class="progress-fill" style="width:48%;background:#f59e0b"></div></div></div>
+              <div class="progress-wrap"><div class="progress-label"><span>Potassium (K)</span><span style="font-weight:600;color:var(--green-600)">83%</span></div><div class="progress-bar"><div class="progress-fill" style="width:83%"></div></div></div>
+              <div class="progress-wrap"><div class="progress-label"><span>pH Level</span><span style="font-weight:600;color:var(--green-600)">6.4</span></div><div class="progress-bar"><div class="progress-fill" style="width:64%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CROPS TAB -->
+      <div class="tab-content" id="tab-crops">
+        <div class="dash-header">
+          <h2>Crop Records</h2>
+          <button class="btn btn-primary btn-sm">+ Log Activity</button>
+        </div>
+
+        <!-- NDVI -->
+        <div class="chart-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+            <div><h3>NDVI Crop Health Monitor</h3><div class="sub">Satellite-derived vegetation index — Bukasa Plot, Field 1 (4.5 acres)</div></div>
+            <span class="badge badge-green">Healthy</span>
+          </div>
+          <div style="display:flex;gap:24px;margin-bottom:16px">
+            <div><div style="font-size:11px;color:var(--gray-400)">NDVI Score</div><div style="font-size:26px;font-weight:700;color:var(--green-700)">0.73</div></div>
+            <div><div style="font-size:11px;color:var(--gray-400)">Canopy Coverage</div><div style="font-size:26px;font-weight:700;color:var(--gray-800)">78%</div></div>
+            <div><div style="font-size:11px;color:var(--gray-400)">Growth Stage</div><div style="font-size:26px;font-weight:700;color:var(--gray-800)">VT</div></div>
+            <div><div style="font-size:11px;color:var(--gray-400)">Est. Yield</div><div style="font-size:26px;font-weight:700;color:var(--green-700)">28 bags/ac</div></div>
+          </div>
+          <div style="font-size:12px;color:var(--gray-500);margin-bottom:4px">NDVI Scale</div>
+          <div class="ndvi-bar"><div class="ndvi-marker" style="left:73%" data-val="0.73 (your field)"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray-400)"><span>0.0 Bare/Dead</span><span>0.3 Stressed</span><span>0.6 Moderate</span><span>1.0 Dense</span></div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Planting & Harvest Records</h3>
+          <table class="dt">
+            <tr><th>Field</th><th>Crop</th><th>Planted</th><th>Expected Harvest</th><th>Status</th><th>Yield Est.</th></tr>
+            <tr><td>Bukasa Plot (4.5ac)</td><td>🌽 Maize DK8031</td><td>Apr 12, 2026</td><td>Aug 15, 2026</td><td><span class="badge badge-green">Growing</span></td><td>126 bags</td></tr>
+            <tr><td>Namugongo Field (3ac)</td><td>🫘 Beans K132</td><td>May 3, 2026</td><td>Aug 28, 2026</td><td><span class="badge badge-green">Growing</span></td><td>42 bags</td></tr>
+            <tr><td>Entebbe Plot (7ac)</td><td>☕ Arabica Coffee</td><td>Jan 15, 2025</td><td>Nov 30, 2026</td><td><span class="badge badge-blue">Perennial</span></td><td>280kg</td></tr>
+            <tr><td>Home Garden (1ac)</td><td>🍅 Tomatoes F1</td><td>May 20, 2026</td><td>Jul 25, 2026</td><td><span class="badge badge-amber">Ripening</span></td><td>600kg</td></tr>
+          </table>
+        </div>
+
+        <!-- DISEASE DETECTION -->
+        <div class="chart-card">
+          <h3>AI Disease Detection</h3>
+          <div class="sub">Upload a crop photo for instant diagnosis · 94.2% accuracy</div>
+          <div class="disease-upload" onclick="simulateDiseaseResult()">
+            <div style="font-size:40px;margin-bottom:8px">📷</div>
+            <div style="font-size:14px;font-weight:500;color:var(--gray-700)">Drop a crop image here or click to upload</div>
+            <div style="font-size:12px;color:var(--gray-400);margin-top:4px">Supports JPG, PNG · Works on leaves, stems, and fruits</div>
+          </div>
+          <div class="disease-result mt-16" id="diseaseResult" style="display:none">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+              <div style="font-size:32px">🔍</div>
+              <div><div style="font-size:15px;font-weight:700;color:var(--red-600)">Detected: Gray Leaf Spot (Cercospora zeae-maydis)</div><div style="font-size:13px;color:var(--gray-500)">Common maize fungal disease</div></div>
+            </div>
+            <div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:500;margin-bottom:4px"><span>Confidence Score</span><span style="color:var(--green-600)">91.4%</span></div><div class="confidence-bar"><div class="confidence-fill" style="width:91%"></div></div></div>
+            <div style="background:var(--green-50);border:1px solid var(--green-200);border-radius:8px;padding:14px"><div style="font-size:13px;font-weight:600;color:var(--green-800);margin-bottom:6px">✅ Recommended Treatment</div><div style="font-size:13px;color:var(--gray-600);line-height:1.5">Apply Mancozeb 80% WP at 2.5g/L water. Spray in the evening. Repeat after 10 days. Ensure good crop spacing for airflow. Remove heavily infected lower leaves.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEATHER TAB -->
+      <div class="tab-content" id="tab-weather">
+        <div class="dash-header"><h2>Weather Intelligence</h2></div>
+
+        <div class="weather-widget">
+          <div style="display:flex;justify-content:space-between;margin-bottom:16px"><div><div style="opacity:.7;font-size:13px">📍 Kampala, Uganda</div><div style="font-size:36px;font-weight:700">26°C</div><div style="font-size:16px;margin-top:2px">⛅ Partly Cloudy</div></div>
+          <div style="text-align:right"><div style="opacity:.7;font-size:12px;margin-bottom:6px">Current conditions</div><div style="font-size:13px">💧 Humidity: 72%</div><div style="font-size:13px">💨 Wind: 12 km/h NE</div><div style="font-size:13px">👁️ Visibility: 14 km</div><div style="font-size:13px">☔ Rain chance: 20%</div></div></div>
+          <div class="weather-forecast">
+            <div class="forecast-day"><div class="day">Mon</div><div class="icon">⛅</div><div class="temp">26°</div></div>
+            <div class="forecast-day"><div class="day">Tue</div><div class="icon">🌧️</div><div class="temp">24°</div></div>
+            <div class="forecast-day"><div class="day">Wed</div><div class="icon">☀️</div><div class="temp">29°</div></div>
+            <div class="forecast-day"><div class="day">Thu</div><div class="icon">⛅</div><div class="temp">27°</div></div>
+            <div class="forecast-day"><div class="day">Fri</div><div class="icon">☀️</div><div class="temp">31°</div></div>
+            <div class="forecast-day"><div class="day">Sat</div><div class="icon">🌦️</div><div class="temp">25°</div></div>
+            <div class="forecast-day"><div class="day">Sun</div><div class="icon">⛅</div><div class="temp">27°</div></div>
+          </div>
+        </div>
+
+        <div class="alert-strip alert-warn">⚠️ <strong>Drought Advisory:</strong> 14-day rainfall forecast is 35% below seasonal average. Activate supplemental irrigation.</div>
+        <div class="alert-strip alert-dang mt-8">🦟 <strong>Pest Risk — HIGH:</strong> Dry, hot conditions favor Fall Armyworm outbreaks. Inspect maize fields daily.</div>
+        <div class="alert-strip alert-succ mt-8">🌱 <strong>Spray Window:</strong> Low wind (8–14 km/h) forecast Tue–Wed. Optimal for pesticide application.</div>
+
+        <div class="chart-card mt-16">
+          <h3>Rainfall vs Normal (2026)</h3>
+          <div class="sub">Monthly rainfall in mm vs 30-year average</div>
+          <div class="chart-wrap" style="height:200px"><canvas id="rainChart" role="img" aria-label="Bar chart comparing 2026 rainfall with historical average by month">Monthly rainfall comparison 2026 vs average</canvas></div>
+        </div>
+      </div>
+
+      <!-- SOIL & IRRIGATION TAB -->
+      <div class="tab-content" id="tab-soil">
+        <div class="dash-header"><h2>Soil & Irrigation Management</h2></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+          <div class="chart-card">
+            <h3>Soil Test Results — Bukasa Plot</h3>
+            <div class="sub">Last tested: May 15, 2026 · NaCRRI Laboratory</div>
+            <div class="soil-nutrients">
+              <div class="nutrient-card"><div class="nutrient-val">6.4</div><div class="nutrient-name">pH Level</div><div class="nutrient-status badge badge-green">Optimal</div></div>
+              <div class="nutrient-card"><div class="nutrient-val">72</div><div class="nutrient-name">Nitrogen (mg/kg)</div><div class="nutrient-status badge badge-green">Good</div></div>
+              <div class="nutrient-card"><div class="nutrient-val">24</div><div class="nutrient-name">Phosphorus</div><div class="nutrient-status badge badge-amber">Low</div></div>
+              <div class="nutrient-card"><div class="nutrient-val">1.8</div><div class="nutrient-name">Organic Matter %</div><div class="nutrient-status badge badge-amber">Fair</div></div>
+              <div class="nutrient-card"><div class="nutrient-val">186</div><div class="nutrient-name">Potassium</div><div class="nutrient-status badge badge-green">Good</div></div>
+              <div class="nutrient-card"><div class="nutrient-val">42%</div><div class="nutrient-name">Water Holding</div><div class="nutrient-status badge badge-green">Good</div></div>
+            </div>
+            <div class="alert-strip alert-warn mt-12" style="font-size:12px">💡 Apply TSP fertilizer (25kg/acre) to address low phosphorus before top-dressing.</div>
+          </div>
+          <div class="chart-card">
+            <h3>Smart Irrigation Schedule</h3>
+            <div class="sub">AI-optimized based on crop stage, soil moisture, and forecast</div>
+            <table class="dt">
+              <tr><th>Field</th><th>Next Irrigation</th><th>Duration</th><th>Status</th></tr>
+              <tr><td>Bukasa Plot</td><td>Tomorrow 6am</td><td>3.5 hrs</td><td><span class="badge badge-green">Scheduled</span></td></tr>
+              <tr><td>Namugongo</td><td>Tue 7am</td><td>2.0 hrs</td><td><span class="badge badge-blue">Planned</span></td></tr>
+              <tr><td>Entebbe</td><td>Rainfall expected</td><td>—</td><td><span class="badge badge-gray">On Hold</span></td></tr>
+            </table>
+            <div class="chart-card mt-12" style="padding:12px">
+              <div style="font-size:13px;font-weight:600;margin-bottom:8px">Water Usage (July)</div>
+              <div class="chart-wrap" style="height:120px"><canvas id="waterChart" role="img" aria-label="Water usage bar chart by field">Water usage data for July</canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVESTOCK TAB -->
+      <div class="tab-content" id="tab-livestock">
+        <div class="dash-header"><h2>Livestock Management</h2><button class="btn btn-primary btn-sm">+ Add Animal</button></div>
+        <div class="metric-row">
+          <div class="metric"><div class="label">Total Animals</div><div class="value">24</div></div>
+          <div class="metric"><div class="label">Daily Milk (L)</div><div class="value">87</div><div class="change change-up">↑ 4L this week</div></div>
+          <div class="metric"><div class="label">Vaccinations Due</div><div class="value" style="color:var(--red-500)">3</div></div>
+          <div class="metric"><div class="label">Health Score</div><div class="value" style="color:var(--green-600)">94%</div></div>
+        </div>
+        <div class="chart-card">
+          <h3>Herd Registry</h3>
+          <table class="dt">
+            <tr><th>Tag</th><th>Animal</th><th>Breed</th><th>Age</th><th>Weight (kg)</th><th>Status</th><th>Next Action</th></tr>
+            <tr><td>KG-001</td><td>🐄 Cow</td><td>Holstein</td><td>4yr 2mo</td><td>420</td><td><span class="badge badge-green">Lactating</span></td><td>FMD Vaccine — Jul 5</td></tr>
+            <tr><td>KG-002</td><td>🐄 Cow</td><td>Ankole</td><td>6yr</td><td>380</td><td><span class="badge badge-blue">Pregnant</span></td><td>Calving — Aug 12</td></tr>
+            <tr><td>KG-003</td><td>🐄 Cow</td><td>Friesian</td><td>3yr 8mo</td><td>390</td><td><span class="badge badge-green">Lactating</span></td><td>Deworming — Jul 1</td></tr>
+            <tr><td>KG-012</td><td>🐐 Goat</td><td>Boer Cross</td><td>2yr</td><td>48</td><td><span class="badge badge-amber">Weaning</span></td><td>Vaccination — Jul 8</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- FINANCE TAB -->
+      <div class="tab-content" id="tab-finance">
+        <div class="dash-header"><h2>Financial Management</h2><button class="btn btn-primary btn-sm">+ Record Transaction</button></div>
+        <div class="metric-row">
+          <div class="metric"><div class="label">Total Revenue (YTD)</div><div class="value">UGX 4.8M</div><div class="change change-up">↑ 22%</div></div>
+          <div class="metric"><div class="label">Total Expenses (YTD)</div><div class="value">UGX 2.1M</div><div class="change change-dn">↑ 8%</div></div>
+          <div class="metric"><div class="label">Net Profit</div><div class="value" style="color:var(--green-600)">UGX 2.7M</div><div class="change change-up">↑ 34%</div></div>
+          <div class="metric"><div class="label">Outstanding Loan</div><div class="value" style="color:var(--earth-700)">UGX 500K</div><div class="change text-muted">Due Aug 30</div></div>
+        </div>
+        <div class="chart-card">
+          <h3>Profit & Loss — 2026</h3>
+          <div class="chart-wrap" style="height:220px"><canvas id="plChart" role="img" aria-label="Line chart of monthly profit and loss for 2026">Monthly P&L data for 2026</canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Recent Transactions</h3>
+          <table class="dt">
+            <tr><th>Date</th><th>Description</th><th>Category</th><th>Amount (UGX)</th><th>Type</th></tr>
+            <tr><td>Jun 20</td><td>Maize Sale — 40 bags to Kampala Millers</td><td>Crop Sales</td><td>+680,000</td><td><span class="badge badge-green">Income</span></td></tr>
+            <tr><td>Jun 18</td><td>NPK Fertilizer — 8 bags</td><td>Inputs</td><td>-184,000</td><td><span class="badge badge-red">Expense</span></td></tr>
+            <tr><td>Jun 15</td><td>Milk Sales — weekly</td><td>Livestock</td><td>+210,000</td><td><span class="badge badge-green">Income</span></td></tr>
+            <tr><td>Jun 12</td><td>Tractor hire — ploughing 3ac</td><td>Equipment</td><td>-150,000</td><td><span class="badge badge-red">Expense</span></td></tr>
+            <tr><td>Jun 10</td><td>Tomatoes — Nakasero Market</td><td>Crop Sales</td><td>+95,000</td><td><span class="badge badge-green">Income</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- AI ASSISTANT TAB -->
+      <div class="tab-content" id="tab-ai">
+        <div class="dash-header"><h2>AI Agricultural Assistant</h2></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="ai-chat">
+            <div class="ai-chat-header"><div class="dot"></div><div><div style="font-size:14px;font-weight:600">AgriBot Pro</div><div style="font-size:11px;opacity:.7">Powered by AgriConnect AI</div></div></div>
+            <div class="ai-chat-body" id="chatBody">
+              <div class="ai-msg bot">Hello James! 👋 I'm AgriBot, your AI farming advisor. I can help with crop management, pest control, fertilizer recommendations, market advice, and more. How can I help today?</div>
+              <div class="ai-msg user">What's the best fertilizer schedule for my maize at VT stage?</div>
+              <div class="ai-msg bot">Great timing! At the VT (Vegetative Tassel) stage, your maize is entering a critical period. Here's what I recommend:<br><br>🌱 <strong>Top Dressing:</strong> Apply CAN (Calcium Ammonium Nitrate) at 50kg/acre now to support kernel development.<br><br>💧 <strong>Application:</strong> Apply when rain is expected within 24-48 hours, or irrigate immediately after. Avoid direct contact with leaves.<br><br>⚠️ <strong>Note:</strong> Based on your soil test (low P), also apply TSP at 25kg/acre alongside this to boost kernel fill.</div>
+            </div>
+            <div class="ai-input-row">
+              <input class="ai-input" id="chatInput" placeholder="Ask about crops, pests, weather, markets..." onkeydown="if(event.key==='Enter')sendChat()">
+              <button class="ai-send" onclick="sendChat()">Send</button>
+            </div>
+          </div>
+          <div>
+            <div class="chart-card" style="margin-bottom:16px">
+              <h3>AI Yield Prediction</h3>
+              <div class="sub">Forecast based on current conditions, weather, and historical data</div>
+              <div style="display:flex;gap:20px;margin-bottom:16px">
+                <div><div style="font-size:11px;color:var(--gray-400)">Predicted Yield</div><div style="font-size:28px;font-weight:700;color:var(--green-700)">28.4 bags/ac</div></div>
+                <div><div style="font-size:11px;color:var(--gray-400)">Confidence</div><div style="font-size:28px;font-weight:700;color:var(--gray-800)">87%</div></div>
+              </div>
+              <div class="chart-wrap" style="height:120px"><canvas id="yieldPredChart" role="img" aria-label="Yield prediction chart showing forecast vs actual">Yield prediction data</canvas></div>
+            </div>
+            <div class="chart-card">
+              <h3>AI Insights</h3>
+              <div class="sub">Personalized recommendations for your farm</div>
+              <div class="alert-strip alert-succ" style="margin-bottom:8px;font-size:12px">✅ Soil pH optimal — no lime needed this season</div>
+              <div class="alert-strip alert-warn" style="margin-bottom:8px;font-size:12px">⚠️ Phosphorus deficiency detected — apply TSP urgently</div>
+              <div class="alert-strip alert-info" style="margin-bottom:8px;font-size:12px">📈 Bean prices peaking — optimal sale window is this week</div>
+              <div class="alert-strip alert-dang" style="font-size:12px">🦟 Fall Armyworm risk HIGH — scout fields daily</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE APP TAB -->
+      <div class="tab-content" id="tab-mobile">
+        <div class="dash-header"><h2>Companion Mobile Apps</h2></div>
+        <p style="color:var(--gray-500);margin-bottom:24px;font-size:14px">AgriConnect Pro is fully available on iOS and Android. Preview our mobile app screens below.</p>
+        <div class="mobile-wrap">
+          <!-- FARMER APP -->
+          <div>
+            <div style="text-align:center;font-size:13px;font-weight:600;color:var(--gray-600);margin-bottom:8px">👨‍🌾 Farmer App</div>
+            <div class="mobile-frame">
+              <div class="mobile-notch"></div>
+              <div class="mobile-screen">
+                <div class="mobile-nav-bar">🌿 AgriConnect</div>
+                <div class="mobile-content">
+                  <div style="font-size:12px;color:var(--gray-500);margin-bottom:8px">Good morning, James ☀️</div>
+                  <div style="background:var(--green-50);border:1px solid var(--green-200);border-radius:8px;padding:10px;margin-bottom:10px"><div style="font-size:11px;font-weight:600;color:var(--green-700)">Today's Alert</div><div style="font-size:11px;color:var(--gray-600);margin-top:2px">⚠️ Drought risk — check irrigation</div></div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+                    <div style="background:white;border:1px solid var(--gray-200);border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px">🌽</div><div style="font-size:11px;font-weight:600">Maize</div><div style="font-size:10px;color:var(--green-600)">Healthy</div></div>
+                    <div style="background:white;border:1px solid var(--gray-200);border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px">⛅</div><div style="font-size:11px;font-weight:600">Weather</div><div style="font-size:10px;color:var(--sky-600)">26°C</div></div>
+                    <div style="background:white;border:1px solid var(--gray-200);border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px">💰</div><div style="font-size:11px;font-weight:600">Revenue</div><div style="font-size:10px;color:var(--green-600)">4.8M</div></div>
+                    <div style="background:white;border:1px solid var(--gray-200);border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px">🤖</div><div style="font-size:11px;font-weight:600">AI Chat</div><div style="font-size:10px;color:var(--gray-400)">24/7</div></div>
+                  </div>
+                  <div style="background:linear-gradient(135deg,#052e16,#166534);border-radius:8px;padding:10px;color:white"><div style="font-size:10px;opacity:.7">Market Price</div><div style="font-size:13px;font-weight:700;margin-top:2px">Maize: UGX 65,000</div><div style="font-size:10px;color:#4ade80">↑ 2.3% today</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- MARKETPLACE APP -->
+          <div>
+            <div style="text-align:center;font-size:13px;font-weight:600;color:var(--gray-600);margin-bottom:8px">🛒 Marketplace App</div>
+            <div class="mobile-frame">
+              <div class="mobile-notch"></div>
+              <div class="mobile-screen">
+                <div class="mobile-nav-bar">🛒 AgriMarket</div>
+                <div class="mobile-content">
+                  <div style="background:var(--green-50);border:1px solid var(--green-200);border-radius:6px;padding:7px;margin-bottom:8px;font-size:11px">🔍 Search seeds, tools, produce...</div>
+                  <div style="font-size:11px;font-weight:600;color:var(--gray-600);margin-bottom:6px">Featured Products</div>
+                  <div style="background:white;border:1px solid var(--gray-200);border-radius:8px;padding:8px;margin-bottom:6px;display:flex;align-items:center;gap:8px"><div style="font-size:24px">🌽</div><div><div style="font-size:11px;font-weight:600">DK8031 Maize Seeds</div><div style="font-size:12px;font-weight:700;color:var(--green-700)">UGX 42,000</div><div style="font-size:10px;color:var(--gray-400)">⭐ 4.9 · 342 sold</div></div></div>
+                  <div style="background:white;border:1px solid var(--gray-200);border-radius:8px;padding:8px;margin-bottom:6px;display:flex;align-items:center;gap:8px"><div style="font-size:24px">🧪</div><div><div style="font-size:11px;font-weight:600">NPK 17:17:17 (50kg)</div><div style="font-size:12px;font-weight:700;color:var(--green-700)">UGX 128,000</div><div style="font-size:10px;color:var(--gray-400)">⭐ 4.6 · 218 sold</div></div></div>
+                  <div style="background:white;border:1px solid var(--gray-200);border-radius:8px;padding:8px;display:flex;align-items:center;gap:8px"><div style="font-size:24px">🚜</div><div><div style="font-size:11px;font-weight:600">Tractor Hire (per day)</div><div style="font-size:12px;font-weight:700;color:var(--green-700)">UGX 250,000</div><div style="font-size:10px;color:var(--gray-400)">⭐ 5.0 · 89 booked</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- EXTENSION OFFICER APP -->
+          <div>
+            <div style="text-align:center;font-size:13px;font-weight:600;color:var(--gray-600);margin-bottom:8px">📋 Extension Officer</div>
+            <div class="mobile-frame">
+              <div class="mobile-notch"></div>
+              <div class="mobile-screen">
+                <div class="mobile-nav-bar" style="background:#1e40af">📋 Extension Portal</div>
+                <div class="mobile-content">
+                  <div style="font-size:12px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Masaka District</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+                    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:700;color:#1e40af">284</div><div style="font-size:10px;color:#3b82f6">Farmers</div></div>
+                    <div style="background:#f0fdf4;border:1px solid var(--green-200);border-radius:8px;padding:8px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--green-700)">12</div><div style="font-size:10px;color:var(--green-600)">Inspections Today</div></div>
+                  </div>
+                  <div style="background:white;border:1px solid var(--gray-200);border-radius:8px;padding:8px;margin-bottom:6px"><div style="font-size:10px;font-weight:600;color:#3b82f6">UPCOMING VISIT</div><div style="font-size:11px;font-weight:600;margin-top:2px">Nakato Farm — 2:00 PM</div><div style="font-size:10px;color:var(--gray-400)">Routine inspection · 3.2 km away</div></div>
+                  <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:8px"><div style="font-size:10px;font-weight:600;color:#c2410c">SUBSIDY ALERT</div><div style="font-size:11px;margin-top:2px;color:var(--gray-700)">47 farmers eligible for fertilizer subsidy. Review applications.</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end dash-main -->
+  </div><!-- end dash-layout -->
+</div><!-- end dashboard page -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// NAV
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => {
+    if(l.textContent.toLowerCase().includes(id) || (id==='home' && l.textContent==='Home')) l.classList.add('active');
+  });
+  window.scrollTo(0,0);
+  if(id==='dashboard') setTimeout(initCharts,100);
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+  const tc = document.getElementById('tab-'+id);
+  if(tc) tc.classList.add('active');
+  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.sidebar-item').forEach(i => {
+    if(i.textContent.toLowerCase().includes(id.replace('soil','soil'))) i.classList.add('active');
+    else i.classList.remove('active');
+  });
+  setTimeout(initCharts,100);
+}
+
+// MARKETPLACE FILTER
+function filterCat(btn, cat) {
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.style.display = (cat==='all' || card.dataset.cat===cat) ? '' : 'none';
+  });
+}
+
+// DISEASE DETECTION SIMULATION
+function simulateDiseaseResult() {
+  const r = document.getElementById('diseaseResult');
+  r.style.display = 'none';
+  setTimeout(() => { r.style.display = 'block'; }, 1200);
+}
+
+// AI CHAT
+const aiResponses = [
+  "Based on your field data, I recommend applying CAN fertilizer at 50kg/acre within the next 5 days to maximize kernel fill during this critical growth stage.",
+  "Your soil phosphorus is low (24 mg/kg). Apply Triple Super Phosphate at 25kg/acre. This will improve root development and yield by an estimated 15-20%.",
+  "Fall Armyworm risk is HIGH in your area this week. Inspect your maize fields daily, especially in the whorl. If >10% infestation, apply Emamectin Benzoate at 0.5L/acre.",
+  "Market analysis suggests holding your beans for another 2 weeks. Prices are trending upward and typically peak in July as regional stocks draw down.",
+  "Based on your 14-year farm history, your expected yield this season is 28-32 bags/acre, assuming normal rainfall resumes. This would be your best season since 2022."
+];
+let riIdx = 0;
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const body = document.getElementById('chatBody');
+  if(!input.value.trim()) return;
+  const userMsg = document.createElement('div');
+  userMsg.className = 'ai-msg user';
+  userMsg.textContent = input.value;
+  body.appendChild(userMsg);
+  const typing = document.createElement('div');
+  typing.className = 'ai-msg bot';
+  typing.textContent = '...';
+  body.appendChild(typing);
+  input.value = '';
+  body.scrollTop = body.scrollHeight;
+  setTimeout(() => {
+    typing.innerHTML = aiResponses[riIdx % aiResponses.length];
+    riIdx++;
+    body.scrollTop = body.scrollHeight;
+  }, 900);
+}
+
+// ROLE SELECTOR
+function setRole(role) {
+  const avatars = {farmer:'JM',buyer:'BK',agronomist:'RK',admin:'AD',extension:'EO'};
+  document.querySelector('.avatar').textContent = avatars[role]||'JM';
+}
+
+// CHARTS
+let chartsInit = false;
+let chartInstances = {};
+function initCharts() {
+  const gc = '#16a34a', gcl = '#dcfce7', bk = '#1f2937', gl = '#e5e7eb';
+  const font = {family:"'Inter',system-ui,sans-serif",size:11};
+  const gridCfg = {color:gl,lineWidth:.5};
+  const tickCfg = {color:'#6b7280',font};
+  const defOpts = (title) => ({
+    responsive:true, maintainAspectRatio:false, animation:{duration:600},
+    plugins:{legend:{display:false},title:{display:false},tooltip:{backgroundColor:'rgba(255,255,255,.95)',titleColor:bk,bodyColor:'#374151',borderColor:gl,borderWidth:1}},
+    scales:{x:{grid:{display:false},ticks:tickCfg},y:{grid:gridCfg,ticks:tickCfg,border:{display:false}}}
+  });
+
+  function mkChart(id, type, data, opts) {
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(chartInstances[id]) { chartInstances[id].destroy(); delete chartInstances[id]; }
+    chartInstances[id] = new Chart(el, {type, data, options: opts || defOpts()});
+  }
+
+  // YIELD
+  mkChart('yieldChart','line',{
+    labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    datasets:[{label:'Yield (bags/ac)',data:[18,22,19,24,28,26,30,29,32,34,31,33],borderColor:gc,backgroundColor:gcl,tension:.4,fill:true,borderWidth:2,pointRadius:3,pointBackgroundColor:gc}]
+  });
+
+  // REVENUE
+  mkChart('revenueChart','bar',{
+    labels:['Jan','Feb','Mar','Apr','May','Jun'],
+    datasets:[
+      {label:'Revenue',data:[620,480,890,750,1100,1040],backgroundColor:gc,barThickness:12,borderRadius:4},
+      {label:'Expenses',data:[280,320,410,360,490,440],backgroundColor:'#e5e7eb',barThickness:12,borderRadius:4}
+    ]
+  },{...defOpts(),plugins:{...defOpts().plugins,legend:{display:true,position:'top',labels:{font,color:'#374151',boxWidth:10,boxHeight:10,useBorderRadius:true,borderRadius:2}}}});
+
+  // PIE
+  mkChart('cropPieChart','doughnut',{
+    labels:['Maize','Beans','Coffee','Vegetables'],
+    datasets:[{data:[45,25,20,10],backgroundColor:['#16a34a','#0ea5e9','#f59e0b','#8b5cf6'],borderWidth:0,hoverOffset:4}]
+  },{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'rgba(255,255,255,.95)',titleColor:bk,bodyColor:'#374151',borderColor:gl,borderWidth:1}},animation:{duration:600}});
+
+  // RAINFALL
+  mkChart('rainChart','bar',{
+    labels:['Jan','Feb','Mar','Apr','May','Jun','Jul'],
+    datasets:[
+      {label:'2026 Rainfall (mm)',data:[142,86,168,192,124,78,45],backgroundColor:'#0ea5e9',barThickness:14,borderRadius:4},
+      {label:'30yr Average (mm)',data:[130,95,155,180,140,100,85],backgroundColor:'#e5e7eb',barThickness:14,borderRadius:4}
+    ]
+  },{...defOpts(),plugins:{...defOpts().plugins,legend:{display:true,position:'top',labels:{font,color:'#374151',boxWidth:10,boxHeight:10}}}});
+
+  // WATER
+  mkChart('waterChart','bar',{
+    labels:['Bukasa','Namugongo','Entebbe'],
+    datasets:[{data:[1240,680,890],backgroundColor:[gc,'#0ea5e9','#f59e0b'],borderRadius:4}]
+  });
+
+  // P&L
+  mkChart('plChart','line',{
+    labels:['Jan','Feb','Mar','Apr','May','Jun'],
+    datasets:[
+      {label:'Revenue',data:[620,480,890,750,1100,1040],borderColor:gc,tension:.4,borderWidth:2,pointRadius:3,pointBackgroundColor:gc,fill:false},
+      {label:'Expenses',data:[280,320,410,360,490,440],borderColor:'#ef4444',tension:.4,borderWidth:2,pointRadius:3,pointBackgroundColor:'#ef4444',fill:false},
+      {label:'Profit',data:[340,160,480,390,610,600],borderColor:'#f59e0b',tension:.4,borderWidth:2,pointRadius:3,pointBackgroundColor:'#f59e0b',fill:false}
+    ]
+  },{...defOpts(),plugins:{...defOpts().plugins,legend:{display:true,position:'top',labels:{font,color:'#374151',boxWidth:10,boxHeight:10}}}});
+
+  // YIELD PREDICTION
+  mkChart('yieldPredChart','line',{
+    labels:['Week1','Week2','Week3','Week4','Week5','Week6','Week7','Week8'],
+    datasets:[
+      {label:'Actual',data:[5,8,12,16,20,22,24,26],borderColor:gc,tension:.4,borderWidth:2,fill:false},
+      {label:'Predicted',data:[5,8,12,16,21,24,27,28.4],borderColor:'#94a3b8',borderDash:[4,4],tension:.4,borderWidth:1.5,fill:false}
+    ]
+  },{...defOpts(),plugins:{...defOpts().plugins,legend:{display:false}}});
+}
+
+// Init on load for dashboard
+document.addEventListener('DOMContentLoaded', () => {
+  // Animate progress bars
+  setTimeout(() => {
+    document.querySelectorAll('.progress-fill').forEach(b => {
+      const w = b.style.width; b.style.width='0'; setTimeout(()=>b.style.width=w,100);
+    });
+  }, 200);
+});
+</script>
